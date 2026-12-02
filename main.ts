@@ -12,6 +12,9 @@ const pitch = `${TITLE}: ${HOOK}`;
 if (pitch.length > 140) {
   throw new Error(`pitch is ${pitch.length} chars, over the 140 limit`);
 }
+if (pitch.includes("\n") || pitch !== pitch.trim()) {
+  throw new Error("pitch must be a single clean line");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", pitch, "utf8");
